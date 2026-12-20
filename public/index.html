@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Navidad con la familia Paredes</title>
+  <title>Navidad con la Familia Paredes</title>
   <meta name="description" content="Estás invitado a la reunión familiar de Navidad en casa de la familia Paredes. Viernes 25 de diciembre desde las 9:00.">
   <meta name="theme-color" content="#1a0905">
-  <meta property="og:title" content="🎄 Navidad con la familia Paredes">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:title" content="🎄 Navidad con la Familia Paredes">
   <meta property="og:description" content="Viernes 25 de diciembre · desde las 9:00 · ¡Confirma tu asistencia!">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,95 +17,40 @@
 </head>
 <body class="intro-on">
 
-<!-- Barra superior estilo "HUD" -->
-<div id="hud" aria-hidden="true">
-  <span>luces <b id="hBulbs">0</b>/88</span>
-  <span>nieve <b id="hSnow">162</b></span>
-</div>
-
-<!-- Guirnalda con luces (se genera con JS) -->
-<div id="garland" aria-hidden="true"></div>
-
-<!-- Decoración flotante -->
-<div id="angel" aria-hidden="true">👼</div>
-<div id="bellWrap" aria-hidden="true"><i></i><span>🔔</span></div>
-
-<!-- Escena de la sala -->
-<div id="scene" aria-hidden="true" style="--glow:0">
-  <div id="glow"></div>
-  <div id="curtain"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div id="tree"></div>
-  <div id="nativity">
-    <svg viewBox="0 0 260 220" role="img" aria-label="Pesebre">
-      <defs>
-        <radialGradient id="natGlow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".85"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient>
-      </defs>
-      <circle class="nat-glow" cx="130" cy="130" r="125" fill="url(#natGlow)"/>
-      <!-- establo -->
-      <rect x="38" y="78" width="184" height="116" fill="#4b2f19"/>
-      <rect x="38" y="78" width="184" height="116" fill="url(#natGlow)" opacity=".55" class="nat-glow"/>
-      <polygon points="16,84 130,20 244,84 244,96 130,34 16,96" fill="#8a5a2b"/>
-      <polygon points="16,84 130,20 244,84" fill="#6f4520" opacity=".0"/>
-      <rect x="34" y="84" width="10" height="112" fill="#7a4d24"/>
-      <rect x="216" y="84" width="10" height="112" fill="#7a4d24"/>
-      <rect x="8" y="192" width="244" height="18" rx="4" fill="#6b4423"/>
-      <!-- luces del techo -->
-      <g class="nat-dots">
-        <circle cx="40" cy="80" r="3.4" fill="#ff5a5a"/><circle cx="62" cy="68" r="3.4" fill="#ffd36b"/><circle cx="84" cy="56" r="3.4" fill="#7be08f"/>
-        <circle cx="106" cy="44" r="3.4" fill="#ff5a5a"/><circle cx="154" cy="44" r="3.4" fill="#ffd36b"/><circle cx="176" cy="56" r="3.4" fill="#7be08f"/>
-        <circle cx="198" cy="68" r="3.4" fill="#ff5a5a"/><circle cx="220" cy="80" r="3.4" fill="#ffd36b"/>
-      </g>
-      <!-- estrella -->
-      <polygon class="nat-star" points="130,0 135,11 147,12 138,20 141,32 130,25 119,32 122,20 113,12 125,11" fill="#ffe9a8"/>
-      <!-- María -->
-      <path d="M62 192 Q52 142 80 122 Q108 142 100 192Z" fill="#3b6fb6"/>
-      <path d="M70 124 Q82 108 96 124 Q92 138 80 140Z" fill="#dfe9f7"/>
-      <circle cx="82" cy="119" r="11" fill="#f0c8a0"/>
-      <path d="M70 118 Q82 100 94 118 Q82 110 70 118Z" fill="#dfe9f7"/>
-      <!-- José -->
-      <path d="M172 192 Q166 146 190 128 Q216 146 208 192Z" fill="#a46a3a"/>
-      <circle cx="191" cy="120" r="11" fill="#f0c8a0"/>
-      <path d="M180 119 Q191 101 202 119 Q191 111 180 119Z" fill="#3a2418"/>
-      <path d="M183 125 Q191 140 199 125Z" fill="#3a2418"/>
-      <!-- cuna y bebé -->
-      <path d="M108 194 L118 172 H152 L162 194Z" fill="#8a5a2b"/>
-      <ellipse cx="136" cy="173" rx="20" ry="8" fill="#f6efe0"/>
-      <circle cx="124" cy="168" r="7" fill="#f0c8a0"/>
-      <!-- cordero -->
-      <ellipse cx="226" cy="188" rx="13" ry="9" fill="#fffaf0"/>
-      <circle cx="214" cy="183" r="6" fill="#fffaf0"/><circle cx="212" cy="182" r="1.2" fill="#222"/>
-      <rect x="219" y="194" width="3" height="8" fill="#6b5a4a"/><rect x="229" y="194" width="3" height="8" fill="#6b5a4a"/>
-      <!-- farol -->
-      <rect x="6" y="160" width="16" height="26" rx="3" fill="#2a1a10"/>
-      <ellipse class="flame" cx="14" cy="174" rx="4" ry="7" fill="#ffd36b"/>
-    </svg>
-  </div>
-</div>
+<!-- Sala (foto de la casa) que se ilumina -->
+<canvas id="room" aria-hidden="true"></canvas>
+<div id="dim" aria-hidden="true"></div>
 
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <!-- Pantalla de inicio -->
 <div id="start">
   <div class="start-box">
-    <p class="start-kicker">Familia Paredes</p>
-    <h1 class="start-title">Hay una sorpresa<br>esperándote…</h1>
-    <button id="startBtn" class="btn btn-glow" type="button">✨ Encender las luces</button>
-    <p class="start-note">Se recomienda subir el volumen 🔔</p>
+    <p class="start-kicker">Hay una sorpresa esperándote…</p>
+    <h1 class="start-title">Navidad con la<br>Familia Paredes</h1>
+    <button id="startBtn" class="btn btn-glow" type="button" disabled>Cargando…</button>
+    <p class="start-note">Te recomiendo que subas el volumen 🔔</p>
   </div>
 </div>
 
 <!-- Sobre animado -->
 <div id="envelope" role="button" tabindex="0" aria-label="Abrir invitación" hidden>
   <div class="env-back"></div>
-  <div class="letter"><span>🎄</span><b>¡Estás invitado!</b><small>Familia Paredes</small></div>
+  <div class="letter"><span>🎄</span><b>¡Estás invitado a pasar la Navidad con la Familia Paredes!</b></div>
   <div class="env-front"></div>
   <div class="env-flap"></div>
   <div class="env-seal">❄</div>
   <p class="env-hint">Toca para abrir</p>
 </div>
 
+<p id="caption" aria-hidden="true"></p>
+<p id="scold" aria-live="polite"></p>
 <button id="skip" type="button">Saltar ›</button>
-<button id="music" type="button" aria-label="Música" title="Música">🔕</button>
+<button id="music" type="button" aria-label="Silenciar o activar la música" title="Música">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18 6a8.5 8.5 0 010 12"/></g><path class="slash" d="M15 9l6 6m0-6l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+</button>
+<button id="closeInv" type="button" aria-label="Cerrar la invitación" title="Cerrar la invitación" hidden><i></i><i></i></button>
+<button id="reopen" type="button" hidden>✉️ Ver invitación</button>
 
 <!-- ==================== CONTENIDO ==================== -->
 <main id="page" hidden>
@@ -122,12 +68,11 @@
     </div>
     <p class="countdown" id="countdown"></p>
 
-    <div class="rug-scene">
-      <div class="pet" data-pet="dog1" data-mood="pant" style="--w:var(--dogw)"></div>
-      <div class="pet" data-pet="cat" data-mood="idle" style="--w:var(--catw)"></div>
-      <div class="pet" data-pet="dog2" data-mood="pant" style="--w:var(--dogw)"></div>
-      <div class="pet" data-pet="dog3" data-mood="bark" style="--w:var(--dogw)"></div>
-      <div class="rug"></div>
+    <div class="hang-row">
+      <div data-ph="wiked" data-mood="bark" style="--w:var(--phw)"></div>
+      <div data-ph="leya" data-mood="sleep" style="--w:var(--phw)"></div>
+      <div data-ph="mia" data-mood="purr" style="--w:var(--phw)"></div>
+      <div data-ph="tibu" data-mood="peek" style="--w:var(--phw)"></div>
     </div>
 
     <p class="verse">“Que esta Navidad nos encuentre juntos, riendo y con el corazón en casa.”</p>
@@ -138,6 +83,7 @@
   <section id="confirmar" class="card frame-candy reveal">
     <h2 class="sec-title">🎅 Confirma tu asistencia</h2>
     <p class="muted">Escribe tu nombre y qué golosina <b>sorpresa</b> 🍬 te animas a traer. Solo el tipo (galletas, chocolates…), sin más detalles. Así vemos qué falta y no se repite.</p>
+    <p class="muted rule">🎁 <b>Es para repartir entre todos:</b> trae suficiente para que le toque algo a cada invitado. Este año, en vez de regalo, habrá <b>golosina sorpresa</b>. ¡Lo que traigas será una linda sorpresa! 🍭</p>
 
     <div class="progress" aria-hidden="true"><div id="bar"></div></div>
     <p class="count" id="count">Cargando…</p>
@@ -155,7 +101,7 @@
     </form>
     <p class="note" id="offlineNote" hidden>⚠️ No pudimos conectar con el servidor. Tu respuesta se guardó solo en este dispositivo.</p>
 
-    <div class="pet-corner"><div class="pet" data-pet="cat" data-mood="sleep" style="--w:96px"></div></div>
+    <div class="pet-corner"><div data-ph="leya" data-mood="sleep" data-notag="1" style="--w:84px"></div></div>
   </section>
 
   <!-- INVITADOS -->
@@ -171,7 +117,9 @@
     <h2 class="sec-title">🕘 Programa del día</h2>
     <div class="allday"><span>🎟️</span> Todo el día: <b>Juego del Objetivo Secreto</b> <a href="#juego">(ver cómo se juega)</a></div>
 
-    <div class="stroll" aria-hidden="true"><div class="pet" data-pet="dog2" data-mood="walk" style="--w:70px"></div></div>
+    <div class="peek" aria-hidden="true"><div data-ph="tibu" data-mood="peek" data-notag="1" style="--w:104px"></div></div>
+
+    <p class="muted rule">🎲 <b>¿Tienes un juego favorito?</b> Puedes traer el juego que te gustaría jugar en familia (de mesa, de cartas, de grupo…). ¡Lo jugamos entre todos!</p>
 
     <ol class="timeline">
       <li>
@@ -210,7 +158,7 @@
     <h2 class="sec-title">🎯 El juego del Objetivo Secreto</h2>
     <p class="muted">Un juego para todo el día. ¡Es muy fácil! Sigue estos pasos:</p>
 
-    <div class="game-pet"><div class="pet" data-pet="dog3" data-mood="bark" style="--w:92px"></div></div>
+    <div class="game-pet"><div data-ph="wiked" data-mood="bark" data-notag="1" style="--w:88px"></div></div>
 
     <ol class="steps">
       <li><span class="num">1</span><div><h3>🎟️ Recibe tu ficha secreta</h3><p>Al llegar te daremos una ficha. Dice tu <b>objetivo secreto</b>: algo que debes hacer todo el día. ¡No se lo enseñes a nadie!</p></div></li>
@@ -219,16 +167,16 @@
       <li><span class="num">4</span><div><h3>🕵️ Adivina el objetivo de los demás</h3><p>Observa a todos. Si crees saber el objetivo de alguien, ve y dile: <i>“¡Creo que tu objetivo es…!”</i></p></div></li>
       <li><span class="num">5</span><div><h3>🎭 Puedes hacer trampa… ¡con picardía!</h3><p>Para confundir, finge otras cosas que <b>no son</b> tu objetivo, como silbar o saltar. ¡Que los demás se equivoquen!</p></div></li>
       <li><span class="num">6</span><div><h3>✅ Si aciertas</h3><p>La otra persona queda <b>eliminada</b> (¡la descubrieron!) y tú ganas un <b>premio extra</b> 🎉</p></div></li>
-      <li><span class="num">7</span><div><h3>❌ Si te equivocas</h3><p>Tendrás que cumplir una <b>penitencia</b> divertida 😅</p></div></li>
+      <li><span class="num">7</span><div><h3>❌ Si te equivocas</h3><p>Solo te dirán <b>“ese no es mi objetivo”</b>, sin contarte cuál es el verdadero. Y tendrás que cumplir una <b>penitencia</b> divertida 😅</p></div></li>
       <li><span class="num">8</span><div><h3>🏆 La gran final</h3><p>Al final quedarán pocos jugadores. Ellos compiten por el <b>premio sorpresa</b> 🎁</p></div></li>
     </ol>
 
     <div class="example">
       <h3>🗣️ Ejemplo rápido</h3>
       <div class="chat">
-        <p class="l">Luis: “¡Jessica, tu objetivo es <b>silbar</b>!”</p>
-        <p class="r">Jessica: “¡No! Mi objetivo era <b>aplaudir</b>.”</p>
-        <p class="l">Luis se equivocó… ¡le toca <b>penitencia</b>! 😆</p>
+        <p class="l">Luis: “¡Jessica, creo que tu objetivo es <b>silbar</b>!”</p>
+        <p class="r">Jessica: “No, ese <b>no es mi objetivo</b>.” <small>(y no dice nada más)</small></p>
+        <p class="l">Luis se equivocó… ¡le toca <b>penitencia</b>! 😆 Y sigue sin saber cuál es el objetivo de Jessica.</p>
         <p class="r">Jessica silbaba solo para despistar. ¡Muy lista! 😉</p>
       </div>
     </div>
@@ -237,13 +185,12 @@
   <!-- PIE -->
   <footer class="foot reveal">
     <div class="foot-pets">
-      <div class="pet" data-pet="dog1" data-mood="pant" style="--w:84px"></div>
-      <div class="pet" data-pet="dog3" data-mood="pant" style="--w:84px"></div>
-      <div class="pet" data-pet="cat" data-mood="idle" style="--w:92px"></div>
-      <div class="pet" data-pet="dog2" data-mood="bark" style="--w:84px"></div>
+      <div data-ph="leya" data-mood="breathe" style="--w:82px"></div>
+      <div data-ph="wiked" data-mood="bark" style="--w:82px"></div>
+      <div data-ph="mia" data-mood="purr" style="--w:82px"></div>
+      <div data-ph="tibu" data-mood="peek" style="--w:82px"></div>
     </div>
     <p class="sign">¡Los esperamos con mucho cariño!<br><b>— Familia Paredes y nuestras mascotas 🐾</b></p>
-    <a class="btn" id="share" href="#" target="_blank" rel="noopener">💬 Compartir por WhatsApp</a>
   </footer>
 </main>
 
@@ -257,6 +204,7 @@
 </nav>
 
 <div id="toast" role="status"></div>
-<script src="app.js"></script>
+<script type="module" src="room3d.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

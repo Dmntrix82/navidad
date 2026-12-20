@@ -13,7 +13,7 @@ const TYPES = {
 };
 
 http.createServer((req, res) => {
-  const { pathname } = new URL(req.url, 'http://localhost');
+  let { pathname } = new URL(req.url, 'http://localhost'); try { pathname = decodeURIComponent(pathname); } catch {}
   if (pathname === '/api/rsvp') return rsvp(req, res);
 
   let file = path.normalize(path.join(PUBLIC, pathname === '/' ? 'index.html' : pathname));

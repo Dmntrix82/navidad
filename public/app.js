@@ -19,148 +19,53 @@ const CONFIG = {
 };
 
 /* =====================================================
-   ÁRBOL, GUIRNALDA Y LUCES
+   MASCOTAS (fotos reales)
    ===================================================== */
-function rng(seed) {
-  return () => {
-    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-const COLORS = ['#ffd36b', '#ff4d4d', '#ffb04a', '#fff3d0', '#6fd8ff', '#7be08f'];
-
-function buildTree() {
-  const r = rng(2025);
-  const tier = (ay, by, hw, c1, c2) =>
-    `<path d="M200 ${ay} L${200 - hw} ${by} Q${200 - hw / 2} ${by + 18} 200 ${by} Q${200 + hw / 2} ${by + 18} ${200 + hw} ${by}Z" fill="url(#${c1})" stroke="${c2}" stroke-width="2"/>`;
-  let s = `<svg viewBox="0 0 400 520" aria-hidden="true"><defs>
-    <linearGradient id="gr1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8a4a"/><stop offset="1" stop-color="#14502a"/></linearGradient>
-    <radialGradient id="orb" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="currentColor"/><stop offset="1" stop-color="#400"/></radialGradient>
-    ${COLORS.map((c, i) => `<radialGradient id="hg${i}"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset=".4" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}
-  </defs>`;
-  // base: alfombra y regalos
-  s += `<ellipse cx="200" cy="486" rx="185" ry="26" fill="#a3212a"/><ellipse cx="200" cy="486" rx="150" ry="19" fill="none" stroke="#f5d27a" stroke-width="3" stroke-dasharray="8 6"/>`;
-  s += `<rect x="185" y="428" width="30" height="46" fill="#5a3a1e"/>`;
-  s += tier(180, 430, 148, 'gr1', '#0f3d20') + tier(105, 300, 110, 'gr1', '#0f3d20') + tier(40, 190, 80, 'gr1', '#0f3d20');
-  // cintas doradas
-  s += `<g fill="none" stroke="#f5d27a" stroke-width="7" stroke-linecap="round" opacity=".9">
-    <path d="M85 400 Q200 352 315 400"/><path d="M118 286 Q200 252 284 286"/><path d="M152 178 Q200 158 250 178"/></g>`;
-  // bolas
-  const balls = [[150, 330, '#c8323a'], [255, 340, '#ffcf5a'], [200, 392, '#c8323a'], [120, 410, '#ffcf5a'], [285, 412, '#c8323a'], [175, 245, '#ffcf5a'], [232, 232, '#c8323a'], [200, 150, '#c8323a'], [210, 100, '#ffcf5a'], [160, 372, '#ffcf5a'], [248, 380, '#ff8a3a']];
-  balls.forEach(([x, y, c]) => { s += `<circle cx="${x}" cy="${y}" r="9" fill="${c}" style="color:${c}"/><circle cx="${x - 3}" cy="${y - 3}" r="2.5" fill="#fff" opacity=".7"/>`; });
-  // lazos
-  const bow = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 0 L-17 -9 L-17 9Z M0 0 L17 -9 L17 9Z" fill="#d6283a"/><circle r="4" fill="#9a1620"/></g>`;
-  s += bow(200, 44) + bow(140, 306) + bow(262, 296) + bow(165, 190);
-  // regalos
-  const gift = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="3"/><rect x="${x + w / 2 - 3}" y="${y}" width="6" height="${h}" fill="#ffe08a"/><rect x="${x}" y="${y + h / 2 - 3}" width="${w}" height="6" fill="#ffe08a"/>`;
-  s += gift(52, 448, 52, 38, '#2f6fb0') + gift(100, 458, 38, 28, '#c8323a') + gift(268, 452, 56, 36, '#2f8a4a') + gift(320, 462, 36, 26, '#e0a52a');
-  // luces (60)
-  for (let i = 0; i < 60; i++) {
-    const y = 78 + r() * 350;
-    const hw = 0.36 * (y - 40);
-    const x = 200 + (r() * 2 - 1) * hw * 0.88;
-    const ci = Math.floor(r() * COLORS.length);
-    s += `<g class="tb" style="--c:${COLORS[ci]};--d:${(r() * 2).toFixed(2)}s"><circle class="halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="url(#hg${ci})"/><circle class="core" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8"/></g>`;
-  }
-  // estrella
-  s += `<polygon class="t-star" points="200,0 207,19 228,20 211,32 217,52 200,40 183,52 189,32 172,20 193,19" fill="#ffe9a8" stroke="#f0b400" stroke-width="2"/>`;
-  return s + '</svg>';
-}
-
-function buildGarland() {
-  const g = $('#garland');
-  const F = 4, N = 7;
-  for (let k = 0; k < F; k++) {
-    const fest = document.createElement('div');
-    fest.className = 'fest';
-    for (let i = 0; i < N; i++) {
-      const f = (i + 0.5) / N;
-      const y = 44 * Math.sqrt(1 - (2 * f - 1) ** 2) - 2;
-      const b = document.createElement('i');
-      b.className = 'gb';
-      b.style.cssText = `left:${(f * 100).toFixed(1)}%;top:${y.toFixed(1)}px;--c:${COLORS[(i + k * 2) % COLORS.length]};--d:${((i * 0.37 + k * 0.2) % 2).toFixed(2)}s`;
-      fest.appendChild(b);
-    }
-    g.appendChild(fest);
-  }
-}
-
-/* =====================================================
-   MASCOTAS (SVG)
-   ===================================================== */
-const DOGS = {
-  dog1: { fur: '#e9a24f', light: '#fff0d4', ear: '#c47a2c', bow: true },
-  dog2: { fur: '#f3b867', light: '#fff5e0', ear: '#d98f3b', bow: true },
-  dog3: { fur: '#2d2521', light: '#4b3e37', ear: '#17110e', bow: false },
+const PETS = {
+  leya: { n: 'Leya', ring: '#ffd36b' }, mia: { n: 'Mia', ring: '#f4a9b6' },
+  tibu: { n: 'Tibu', ring: '#7be08f' }, wiked: { n: 'Wiked', ring: '#ff8a7a' },
 };
-function dogSvg({ fur, light, ear, bow }) {
-  return `<svg viewBox="0 0 120 134" aria-hidden="true">
-  <g class="tail"><path d="M88 112 C112 106 118 80 104 68 C102 82 98 92 84 100Z" fill="${fur}"/></g>
-  <ellipse cx="60" cy="110" rx="33" ry="21" fill="${fur}"/>
-  <ellipse cx="60" cy="108" rx="20" ry="16" fill="${light}"/>
-  <ellipse cx="43" cy="127" rx="12" ry="7" fill="${light}"/><ellipse cx="77" cy="127" rx="12" ry="7" fill="${light}"/>
-  <path d="M40 88 Q60 102 80 88 L79 95 Q60 109 41 95Z" fill="#c1272d"/>
-  <circle cx="60" cy="103" r="5" fill="#f5c542" stroke="#b8860b" stroke-width="1.2"/>
-  <g class="head">
-    <g class="ear l"><ellipse cx="29" cy="60" rx="13" ry="25" fill="${ear}" transform="rotate(12 29 60)"/></g>
-    <g class="ear r"><ellipse cx="91" cy="60" rx="13" ry="25" fill="${ear}" transform="rotate(-12 91 60)"/></g>
-    <circle cx="60" cy="54" r="31" fill="${fur}"/>
-    <circle cx="36" cy="38" r="9" fill="${fur}"/><circle cx="84" cy="38" r="9" fill="${fur}"/><circle cx="60" cy="25" r="10" fill="${fur}"/>
-    <path d="M53 27 Q60 52 67 27Z" fill="${light}" opacity=".9"/>
-    <ellipse cx="60" cy="65" rx="19" ry="15" fill="${light}"/>
-    <g class="eyes"><circle cx="47" cy="52" r="4.3" fill="#1b1210"/><circle cx="73" cy="52" r="4.3" fill="#1b1210"/><circle cx="48.4" cy="50.6" r="1.4" fill="#fff"/><circle cx="74.4" cy="50.6" r="1.4" fill="#fff"/></g>
-    <ellipse cx="60" cy="60" rx="5.4" ry="3.8" fill="#1b1210"/>
-    <path d="M60 63.5 V67 M60 67 Q54 72 49 68 M60 67 Q66 72 71 68" stroke="#1b1210" stroke-width="1.7" fill="none" stroke-linecap="round"/>
-    <g class="tongue"><path d="M54.5 69 Q60 88 65.5 69 Q60 71 54.5 69Z" fill="#f08aa0"/></g>
-    ${bow ? '<path d="M50 16 L60 24 L50 32Z M70 16 L60 24 L70 32Z" fill="#d6283a"/><circle cx="60" cy="24" r="3.6" fill="#9a1620"/>' : ''}
-  </g></svg>`;
+const SFX = { dog: ['ladrido1', 'ladrido2', 'ladrido3', 'ladrido4'], cat: ['maullido1', 'maullido2', 'maullido3'] };
+const WORDS = {
+  dog: { one: ['¡Guau!', '¡Guau guau!', '¡Guau!'], face: '😅', long: ['¡Feliz Navidad! …digo: ¡Guau!', '¡Guau! ¿Ya hay galletas?', 'Guau… no fui yo', '¡Guau! Quiero mi golosina', '¡Feliz Navidad! Guau… ¡Guau!'] },
+  cat: { one: ['¡Miau!', '¡Miau!', 'Miaaau'], face: '😼', long: ['¡Feliz Navidad! …digo: ¡Miau!', 'Miau… bájenme del árbol', 'Prrr… ¡Miau!', '¡Miau! Esto es mío'] },
+};
+let lastSfx = null;
+function playSfx(kind) {
+  const list = SFX[kind]; let n; do { n = list[Math.floor(Math.random() * list.length)]; } while (n === lastSfx && list.length > 1); lastSfx = n;
+  const au = new Audio(encodeURI(`audio/${n}.mp3`)); au.volume = 0.9; au.play().catch(() => {});
 }
-function catSvg() {
-  return `<svg viewBox="0 0 140 130" aria-hidden="true">
-  <g class="ctail"><path d="M100 114 C138 116 140 74 120 66" stroke="#26262b" stroke-width="13" fill="none" stroke-linecap="round"/></g>
-  <ellipse cx="68" cy="102" rx="35" ry="26" fill="#fdfdfb"/>
-  <ellipse cx="50" cy="124" rx="13" ry="7" fill="#fff"/><ellipse cx="86" cy="124" rx="13" ry="7" fill="#fff"/>
-  <path d="M45 82 Q68 94 91 82 L90 88 Q68 101 46 88Z" fill="#c1272d"/><circle cx="68" cy="97" r="4.5" fill="#f5c542" stroke="#b8860b"/>
-  <g class="head">
-    <g class="cear cat-ear-l"><path d="M42 38 L40 10 L62 28Z" fill="#a8764a"/><path d="M45 33 L45 17 L56 27Z" fill="#f4a9b6"/></g>
-    <g class="cear cat-ear-r"><path d="M94 38 L96 10 L74 28Z" fill="#a8764a"/><path d="M91 33 L91 17 L80 27Z" fill="#f4a9b6"/></g>
-    <circle cx="68" cy="52" r="29" fill="#c79566"/>
-    <path d="M68 25 V38 M58 27 L60 38 M78 27 L76 38" stroke="#5a3a22" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M40 50 H49 M40 58 L49 56 M96 50 H87 M96 58 L87 56" stroke="#5a3a22" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="68" cy="64" rx="15" ry="11.5" fill="#fffdf8"/>
-    <g class="cat-eyes-open eyes">
-      <ellipse cx="56" cy="50" rx="5.2" ry="5.6" fill="#8fd16a"/><ellipse cx="80" cy="50" rx="5.2" ry="5.6" fill="#8fd16a"/>
-      <ellipse cx="56" cy="50" rx="1.7" ry="4.6" fill="#161616"/><ellipse cx="80" cy="50" rx="1.7" ry="4.6" fill="#161616"/>
-      <circle cx="57.4" cy="48" r="1.3" fill="#fff"/><circle cx="81.4" cy="48" r="1.3" fill="#fff"/>
-    </g>
-    <g class="cat-eyes-closed"><path d="M50 51 Q56 56 62 51 M74 51 Q80 56 86 51" stroke="#3a2a1a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
-    <path d="M64.5 58 H71.5 L68 62.5Z" fill="#f08aa0"/>
-    <path d="M68 62.5 V66 M68 66 Q63 70 59 66 M68 66 Q73 70 77 66" stroke="#6a4a3a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-    <path d="M52 64 L32 60 M52 67 L33 70 M84 64 L104 60 M84 67 L103 70" stroke="#e6ddd0" stroke-width="1.2" stroke-linecap="round"/>
-  </g></svg>`;
+function petVoice(key, el, taps) {
+  const kind = key === 'mia' ? 'cat' : 'dog', W = WORDS[kind];
+  playSfx(kind);
+  el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap');
+  const long = taps >= 3 && Math.random() < 0.4;
+  const txt = long ? W.long[Math.floor(Math.random() * W.long.length)] : W.one[Math.floor(Math.random() * W.one.length)];
+  const face = ['😅', '😰', '😓', '😅'][Math.floor(Math.random() * 4)];
+  el.querySelectorAll('.thought').forEach((n) => n.remove());
+  const b = document.createElement('span'); b.className = 'thought'; b.textContent = `${txt} ${long || Math.random() < 0.5 ? face : W.face}`;
+  el.appendChild(b); setTimeout(() => b.remove(), 3300);
 }
 
 function mountPets() {
-  $$('[data-pet]').forEach((el) => {
-    const kind = el.dataset.pet, mood = el.dataset.mood || 'idle';
-    el.classList.add('m-' + mood);
-    let html = kind === 'cat' ? catSvg() : dogSvg(DOGS[kind]);
-    if (mood === 'bark') html += '<span class="bubble">¡Guau!</span><div class="hearts"><i>❤</i><i>💛</i><i>❤</i></div>';
-    if (mood === 'sleep') html += '<div class="zzz"><i>z</i><i>z</i><i>Z</i></div>';
-    el.innerHTML = html;
-    el.addEventListener('click', (e) => {
-      const rect = el.getBoundingClientRect();
+  $$('[data-ph]').forEach((el) => {
+    const k = el.dataset.ph, p = PETS[k], mood = el.dataset.mood || 'breathe';
+    el.classList.add('ph', 'm-' + mood);
+    el.style.setProperty('--ring', p.ring);
+    let h = `<span class="bow"></span><div class="ring"><div class="pic"><img src="img/${k}.webp" alt="${p.n}" loading="lazy" draggable="false"></div></div>`;
+    if (!el.dataset.notag) h += `<span class="tag">${p.n}</span>`;
+    if (mood === 'bark' || mood === 'purr') h += `${mood === 'bark' ? '<span class="bubble">¡Guau!</span>' : ''}<div class="hearts"><i>❤</i><i>💛</i><i>❤</i></div>`;
+    if (mood === 'sleep') h += '<div class="zzz"><i>z</i><i>z</i><i>Z</i></div>';
+    el.innerHTML = h;
+    let taps = 0;
+    el.addEventListener('click', () => {
+      taps++; petVoice(k, el, taps);
       for (let i = 0; i < 5; i++) {
-        const h = document.createElement('span');
-        h.className = 'burst';
-        h.textContent = ['❤', '💛', '🧡', '✨'][i % 4];
-        h.style.cssText = `left:${30 + Math.random() * 40}%;top:10%;--dx:${(Math.random() - 0.5) * 90}px;animation-delay:${i * 0.08}s`;
-        el.appendChild(h);
-        setTimeout(() => h.remove(), 1500);
+        const b = document.createElement('span');
+        b.className = 'burst'; b.textContent = ['❤', '💛', '🧡', '✨', '🐾'][i];
+        b.style.cssText = `left:${25 + Math.random() * 50}%;top:15%;--dx:${(Math.random() - 0.5) * 100}px;animation-delay:${i * 0.08}s`;
+        el.appendChild(b); setTimeout(() => b.remove(), 1600);
       }
-      void rect; void e;
     });
   });
 }
@@ -188,7 +93,6 @@ function initSnow() {
     }
     requestAnimationFrame(tick);
   })();
-  setInterval(() => { $('#hSnow').textContent = flakes.length + Math.round((Math.random() - 0.5) * 14); }, 900);
 }
 
 /* =====================================================
@@ -215,54 +119,53 @@ const Music = (() => {
     timer = setTimeout(loop, (t - ac.currentTime + 2.5) * 1000);
   }
   const btn = () => $('#music');
+  // Tu propia música: pon el archivo en public/audio/ y cambia el nombre aquí.
+  const FILE = 'audio/musica.mp3';
+  let el = null, fileOk = null;                      // fileOk: null = sin probar, true/false
+  function synth(onNow) {
+    try {
+      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 0.55; master.connect(ac.destination); }
+      if (ac.state === 'suspended') ac.resume();
+    } catch { return; }
+    clearTimeout(timer);
+    if (onNow) loop();
+  }
   return {
     toggle(force) {
-      try {
-        if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 0.55; master.connect(ac.destination); }
-        if (ac.state === 'suspended') ac.resume();
-      } catch { return; }
       on = force ?? !on;
-      clearTimeout(timer);
-      btn().textContent = on ? '🔔' : '🔕';
-      if (on) loop();
+      btn().classList.toggle('off', !on);
+      if (!on) { clearTimeout(timer); el && el.pause(); return; }
+      if (fileOk === false) return synth(true);
+      if (!el) {
+        el = new Audio(FILE); el.loop = true; el.volume = 0.6;
+        el.addEventListener('error', () => { fileOk = false; if (on) synth(true); }, { once: true });
+      }
+      el.play().then(() => { fileOk = true; }).catch(() => { /* si el archivo no existe, el evento 'error' activa la melodía de respaldo */ });
     },
   };
 })();
 
 /* =====================================================
-   INTRO: luces → sobre → invitación
+   INTRO: la luz recorre la sala → destello en la estrella → sobre
    ===================================================== */
 const state = { skipped: false, done: false };
-let bulbs = [], lit = 0, order = [];
-
-function setLit(n) {
-  while (lit < n && lit < bulbs.length) bulbs[order[lit++]].classList.add('on');
-  $('#hBulbs').textContent = lit;
-  $('#scene').style.setProperty('--glow', (lit / 88).toFixed(2));
-}
 
 async function runIntro() {
   $('#start').classList.add('out');
   setTimeout(() => ($('#start').hidden = true), 800);
-  $('.t-star').classList.add('on');
-  const waves = [15, 24, 33, 43, 52, 69, 79, 88];
-  for (let i = 0; i < waves.length; i++) {
-    if (state.skipped) return;
-    setLit(waves[i]);
-    if (i === 1) $('#nativity').classList.add('on');
-    if (i === 3) $('#curtain').classList.add('on');
-    await sleep(i === 0 ? 1000 : 780);
-  }
-  await sleep(600);
-  if (!state.skipped) showEnvelope();
+  const cap = $('#caption');
+  cap.textContent = '✨ Se encienden las luces…'; cap.classList.add('on');
+  Room.start({
+    flash() { cap.textContent = '⭐ ¡Feliz Navidad!'; },
+    done() { cap.classList.remove('on'); if (!state.skipped) showEnvelope(); },
+  });
 }
 
 function showEnvelope() {
   const env = $('#envelope');
-  const src = Math.random() < 0.5 ? $('#nativity') : $('#tree');
-  const r = src.getBoundingClientRect();
-  env.style.setProperty('--fx', `${r.left + r.width / 2 - innerWidth / 2}px`);
-  env.style.setProperty('--fy', `${r.top + r.height * 0.6 - innerHeight / 2}px`);
+  const [sx, sy] = Room.toScreen(Math.random() < 0.5 ? 'nativity' : 'tree');   // sale del pesebre o del árbol
+  env.style.setProperty('--fx', `${sx - innerWidth / 2}px`);
+  env.style.setProperty('--fy', `${sy - innerHeight / 2}px`);
   env.hidden = false;
   void env.offsetWidth;
   env.classList.add('fly');
@@ -273,7 +176,7 @@ async function openEnvelope() {
   const env = $('#envelope');
   if (!env.classList.contains('landed') || env.classList.contains('open')) return;
   env.classList.add('open');
-  await sleep(1700);
+  await sleep(4200);
   env.classList.add('gone');
   await sleep(500);
   reveal();
@@ -282,15 +185,45 @@ async function openEnvelope() {
 function reveal() {
   if (state.done) return;
   state.done = true;
-  setLit(88);
-  $('#nativity').classList.add('on'); $('#curtain').classList.add('on'); $('.t-star').classList.add('on');
+  Room.skip();
+  $('#caption').classList.remove('on');
   $('#envelope').hidden = true; $('#start').hidden = true;
   document.body.classList.remove('intro-on');
   const page = $('#page');
-  page.hidden = false; $('#dock').hidden = false;
+  page.hidden = false; $('#dock').hidden = false; $('#closeInv').hidden = false;
   requestAnimationFrame(() => page.classList.add('show'));
   scrollTo(0, 0);
   initReveal(); initDock();
+}
+
+function scoldSound() {
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)(), t = ac.currentTime;
+    [[330, 0], [262, 0.22], [196, 0.48]].forEach(([f, d]) => {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t + d); o.frequency.linearRampToValueAtTime(f * 0.8, t + d + 0.17);
+      const fl = ac.createBiquadFilter(); fl.type = 'bandpass'; fl.frequency.value = 900; fl.Q.value = 1.2;
+      g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(0.22, t + d + 0.03); g.gain.linearRampToValueAtTime(0, t + d + 0.2);
+      o.connect(fl); fl.connect(g); g.connect(ac.destination); o.start(t + d); o.stop(t + d + 0.25);
+    });
+    setTimeout(() => ac.close(), 1500);
+  } catch { /* sin audio */ }
+}
+function initRoomEvents() {
+  const cap = $('#scold');
+  Room.onEvent = (ev) => {
+    if (ev !== 'scold') return;
+    cap.textContent = ['¡MIA! ¡Bájate del árbol! 😠', '¡Mia, no, no, no! 😠', '¡Ey! ¡Ese árbol no es para gatos! 😠'][Math.floor(Math.random() * 3)];
+    cap.classList.add('on'); scoldSound(); setTimeout(() => playSfx('cat'), 450); setTimeout(() => cap.classList.remove('on'), 2600);
+  };
+}
+function closeInvite() {
+  $('#page').classList.remove('show'); $('#page').hidden = true; $('#dock').hidden = true; $('#closeInv').hidden = true;
+  document.body.classList.add('room-only'); $('#reopen').hidden = false; scrollTo(0, 0);
+}
+function openInvite() {
+  document.body.classList.remove('room-only'); $('#reopen').hidden = true;
+  $('#page').hidden = false; $('#dock').hidden = false; $('#closeInv').hidden = false;
+  requestAnimationFrame(() => $('#page').classList.add('show'));
 }
 
 function initReveal() {
@@ -466,29 +399,28 @@ function initCountdown() {
   const d = Math.ceil(ms / 864e5);
   $('#countdown').textContent = ms <= -864e5 ? '¡Gracias por celebrar con nosotros! 💛' : ms <= 0 ? '🎉 ¡Es hoy! ¡Feliz Navidad!' : d === 1 ? '⏳ ¡Es mañana!' : `⏳ Faltan ${d} días`;
 }
-function initShare() {
-  $('#share').href = 'https://wa.me/?text=' + encodeURIComponent(`${CONFIG.shareText} ${location.origin}${location.pathname}`);
-}
 
 /* =====================================================
    INICIO
    ===================================================== */
 function init() {
-  $('#tree').innerHTML = buildTree();
-  buildGarland();
   mountPets();
   initSnow();
   initTimeline();
   initCountdown();
-  initShare();
 
-  bulbs = [...$$('#tree .tb'), ...$$('#garland .gb')];
-  const r = rng(7);
-  order = bulbs.map((_, i) => i).sort(() => r() - 0.5);
+  const btn = $('#startBtn');
+  const ok = () => { btn.disabled = false; btn.textContent = '✨ Encender las luces'; };
+  Room.init($('#room'), ok);
+  setTimeout(() => { if (btn.disabled) ok(); }, 6000);
 
-  $('#startBtn').addEventListener('click', () => { Music.toggle(true); runIntro(); });
+  btn.addEventListener('click', () => { Music.toggle(true); runIntro(); });
   $('#skip').addEventListener('click', () => { state.skipped = true; $('#start').hidden = true; reveal(); });
   $('#music').addEventListener('click', () => Music.toggle());
+  $('#music').classList.add('off');
+  $('#closeInv').addEventListener('click', closeInvite);
+  $('#reopen').addEventListener('click', openInvite);
+  initRoomEvents();
   const env = $('#envelope');
   env.addEventListener('click', openEnvelope);
   env.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); } });
