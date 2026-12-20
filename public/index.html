@@ -84,6 +84,8 @@
     <h2 class="sec-title">🎅 Confirma tu asistencia</h2>
     <p class="muted">Escribe tu nombre y qué golosina <b>sorpresa</b> te animas a traer 🍬. Así vemos qué falta y no se repite.</p>
     <p class="muted rule">🎁 <b>Es para repartir entre todos:</b> trae suficiente para que le toque algo a cada invitado. Este año, en vez de regalo, habrá <b>golosina sorpresa</b>. ¡Lo que traigas será una linda sorpresa! 🍭</p>
+    <p class="muted rule">👀 <b>Antes de anotarte, mira la <a href="#invitados">lista de lo que traerán</a></b> para no repetir lo mismo que otro familiar.</p>
+    <p class="muted rule">🧺 Y si gustas, puedes traer algo para la <b>canasta</b> o para los <b>premios</b> que se repartirán en los distintos juegos del día. ¡Es opcional!</p>
 
     <div class="progress" aria-hidden="true"><div id="bar"></div></div>
     <p class="count" id="count">Cargando…</p>
@@ -106,7 +108,7 @@
 
   <!-- INVITADOS -->
   <section id="invitados" class="card frame-holly reveal">
-    <h2 class="sec-title">👨‍👩‍👧‍👦 Quiénes vienen</h2>
+    <h2 class="sec-title">🍬 Lista de lo que traerán</h2>
     <div id="taken" class="taken" hidden></div>
     <ul id="guestList" class="guests" aria-live="polite"></ul>
     <p class="muted center" id="emptyMsg" hidden>Aún no hay nadie… ¡sé el primero en confirmar! 🎅</p>
@@ -127,24 +129,20 @@
         <div class="more"><p>Llegamos, nos abrazamos y arrancamos el día con un rico desayuno calentito. ¡Aquí recibirás tu ficha secreta!</p></div>
       </li>
       <li>
-        <button class="slot" type="button" aria-expanded="false"><span class="time">10:00<small>a. m.</small></span><span class="ico">🎲</span><span class="ttl">Ronda de juegos: la canchita</span><span class="chev">＋</span></button>
-        <div class="more"><p>Empieza la ronda de juegos navideños con el juego de la canchita. ¡Todos a participar!</p></div>
-      </li>
-      <li>
-        <button class="slot" type="button" aria-expanded="false"><span class="time">11:30<small>a. m.</small></span><span class="ico">🎁</span><span class="ttl">Juegos de Navidad</span><span class="chev">＋</span></button>
-        <div class="more"><p>Más juegos, risas y alguna que otra sorpresa para grandes y chicos.</p></div>
+        <button class="slot" type="button" aria-expanded="false"><span class="time">10:00<small>a. m.</small></span><span class="ico">🎲</span><span class="ttl">Juegos de la mañana</span><span class="chev">＋</span></button>
+        <div class="more"><p>Después del desayuno y hasta la hora del almuerzo: la canchita, ¡quemotes! y otros juegos divertidos. ¡Todos a participar!</p></div>
       </li>
       <li>
         <button class="slot" type="button" aria-expanded="false"><span class="time">1:00<small>p. m.</small></span><span class="ico">🍽️</span><span class="ttl">Almuerzo en familia</span><span class="chev">＋</span></button>
         <div class="more"><p>Todos juntos a la mesa para compartir el almuerzo navideño.</p></div>
       </li>
       <li>
-        <button class="slot" type="button" aria-expanded="false"><span class="time">3:00<small>p. m.</small></span><span class="ico">🔥</span><span class="ttl">¡Quemotes!</span><span class="chev">＋</span></button>
-        <div class="more"><p>A correr, esquivar y reír. ¡Es hora de jugar quemotes!</p></div>
+        <button class="slot" type="button" aria-expanded="false"><span class="time">3:00<small>p. m.</small></span><span class="ico">🃏</span><span class="ttl">Juegos tranquilos</span><span class="chev">＋</span></button>
+        <div class="more"><p>Con la pancita llena toca algo más calmado, sin correr: juegos de mesa, cartas, adivinanzas… ¡y los juegos que traigan ustedes!</p></div>
       </li>
       <li>
         <button class="slot" type="button" aria-expanded="false"><span class="time">4:00<small>p. m.</small></span><span class="ico">🏆</span><span class="ttl">Gran final del Objetivo Secreto</span><span class="chev">＋</span></button>
-        <div class="more"><p>Los últimos jugadores que sigan en pie compiten por el <b>premio sorpresa</b>. 🎁</p></div>
+        <div class="more"><p>Los últimos jugadores que sigan en pie compiten entre sí. Solo <b>1</b> se lleva el <b>premio sorpresa</b>. 🎁</p></div>
       </li>
       <li>
         <button class="slot" type="button" aria-expanded="false"><span class="time">5:00<small>p. m.</small></span><span class="ico">🥂</span><span class="ttl">Brindis navideño</span><span class="chev">＋</span></button>
@@ -163,12 +161,12 @@
     <ol class="steps">
       <li><span class="num">1</span><div><h3>🎟️ Recibe tu ficha secreta</h3><p>Al llegar te daremos una ficha. Dice tu <b>objetivo secreto</b>: algo que debes hacer todo el día. ¡No se lo enseñes a nadie!</p></div></li>
       <li><span class="num">2</span><div><h3>🎯 Cumple tu objetivo todo el día</h3><p>Por ejemplo: a Jessica le tocó <b>aplaudir cada vez que llega alguien</b>. Tiene que hacerlo todo el día.</p></div></li>
-      <li><span class="num">3</span><div><h3>😬 Si lo olvidas, pierdes</h3><p>Si no cumples tu objetivo, <b>pierdes tu lugar</b> para ganar el premio sorpresa.</p></div></li>
+      <li><span class="num">3</span><div><h3>😬 Si lo olvidas, pierdes</h3><p>Si no cumples tu objetivo, <b>pierdes tu lugar</b> para llegar a la final.</p></div></li>
       <li><span class="num">4</span><div><h3>🕵️ Adivina el objetivo de los demás</h3><p>Observa a todos. Si crees saber el objetivo de alguien, ve y dile: <i>“¡Creo que tu objetivo es…!”</i></p></div></li>
       <li><span class="num">5</span><div><h3>🎭 Puedes hacer trampa… ¡con picardía!</h3><p>Para confundir, finge otras cosas que <b>no son</b> tu objetivo, como silbar o saltar. ¡Que los demás se equivoquen!</p></div></li>
-      <li><span class="num">6</span><div><h3>✅ Si aciertas</h3><p>La otra persona queda <b>eliminada</b> (¡la descubrieron!) y tú ganas un <b>premio extra</b> 🎉</p></div></li>
+      <li><span class="num">6</span><div><h3>✅ Si aciertas</h3><p>La otra persona queda <b>eliminada</b> del juego (¡la descubrieron!) 🎉</p></div></li>
       <li><span class="num">7</span><div><h3>❌ Si te equivocas</h3><p>Solo te dirán <b>“ese no es mi objetivo”</b>, sin contarte cuál es el verdadero. Y tendrás que cumplir una <b>penitencia</b> divertida 😅</p></div></li>
-      <li><span class="num">8</span><div><h3>🏆 La gran final</h3><p>Al final quedarán pocos jugadores. Ellos compiten por el <b>premio sorpresa</b> 🎁</p></div></li>
+      <li><span class="num">8</span><div><h3>🏆 La gran final</h3><p>Al final quedarán pocos jugadores y competirán entre ellos. Solo <b>1</b> ganará y se llevará el <b>premio sorpresa</b> 🎁</p></div></li>
     </ol>
 
     <div class="example">
@@ -198,7 +196,7 @@
 <nav id="dock" aria-label="Secciones" hidden>
   <a href="#inicio" data-t="inicio"><span>🏠</span>Inicio</a>
   <a href="#confirmar" data-t="confirmar"><span>✍️</span>Confirmar</a>
-  <a href="#invitados" data-t="invitados"><span>👥</span>Invitados</a>
+  <a href="#invitados" data-t="invitados"><span>🍬</span>Lista</a>
   <a href="#programa" data-t="programa"><span>🕘</span>Programa</a>
   <a href="#juego" data-t="juego"><span>🎯</span>Juego</a>
 </nav>
