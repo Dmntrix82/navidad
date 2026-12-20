@@ -76,7 +76,17 @@
     </div>
 
     <p class="verse">“Que esta Navidad nos encuentre juntos, riendo y con el corazón en casa.”</p>
-    <a class="btn" href="#confirmar">Confirmar mi asistencia ↓</a>
+    <a class="btn" href="#invitados">Ver qué traerán y confirmar ↓</a>
+  </section>
+
+  <!-- LISTA -->
+  <section id="invitados" class="card frame-holly reveal">
+    <h2 class="sec-title">🍬 Lista de lo que traerán</h2>
+    <p class="muted">Aquí ves lo que ya van a traer los demás. Es solo para que haya variedad: si ya hay muchos chocolates, quizá te animes con otra golosina. ¡Pero cada quien trae lo que quiera! 😊</p>
+    <div id="taken" class="taken" hidden></div>
+    <ul id="guestList" class="guests" aria-live="polite"></ul>
+    <p class="muted center" id="emptyMsg" hidden>Aún no hay nadie… ¡sé el primero en confirmar! 🎅</p>
+    <p class="center"><a class="btn" href="#confirmar">¿Listo? Confirma tu asistencia más abajo ↓</a></p>
   </section>
 
   <!-- CONFIRMAR -->
@@ -84,7 +94,6 @@
     <h2 class="sec-title">🎅 Confirma tu asistencia</h2>
     <p class="muted">Escribe tu nombre y qué golosina <b>sorpresa</b> te animas a traer 🍬. Así vemos qué falta y no se repite.</p>
     <p class="muted rule">🎁 <b>Es para repartir entre todos:</b> trae suficiente para que le toque algo a cada invitado. Este año, en vez de regalo, habrá <b>golosina sorpresa</b>. ¡Lo que traigas será una linda sorpresa! 🍭</p>
-    <p class="muted rule">👀 <b>Antes de anotarte, mira la <a href="#invitados">lista de lo que traerán</a></b> para no repetir lo mismo que otro familiar.</p>
     <p class="muted rule">🧺 Y si gustas, puedes traer algo para la <b>canasta</b> o para los <b>premios</b> que se repartirán en los distintos juegos del día. ¡Es opcional!</p>
 
     <div class="progress" aria-hidden="true"><div id="bar"></div></div>
@@ -107,12 +116,6 @@
   </section>
 
   <!-- INVITADOS -->
-  <section id="invitados" class="card frame-holly reveal">
-    <h2 class="sec-title">🍬 Lista de lo que traerán</h2>
-    <div id="taken" class="taken" hidden></div>
-    <ul id="guestList" class="guests" aria-live="polite"></ul>
-    <p class="muted center" id="emptyMsg" hidden>Aún no hay nadie… ¡sé el primero en confirmar! 🎅</p>
-  </section>
 
   <!-- PROGRAMA -->
   <section id="programa" class="card frame-lights reveal">
@@ -195,8 +198,9 @@
 <!-- Navegación inferior -->
 <nav id="dock" aria-label="Secciones" hidden>
   <a href="#inicio" data-t="inicio"><span>🏠</span>Inicio</a>
-  <a href="#confirmar" data-t="confirmar"><span>✍️</span>Confirmar</a>
   <a href="#invitados" data-t="invitados"><span>🍬</span>Lista</a>
+  <a href="#confirmar" data-t="confirmar"><span>✍️</span>Confirmar</a>
+  
   <a href="#programa" data-t="programa"><span>🕘</span>Programa</a>
   <a href="#juego" data-t="juego"><span>🎯</span>Juego</a>
 </nav>
