@@ -14,7 +14,7 @@ const store = {
 const CONFIG = {
   target: 20,                         // invitados aproximados
   eventDate: '2026-12-25T09:00:00',   // para la cuenta regresiva
-  shareText: '🎄 ¡Estás invitado a la Navidad en casa de la familia Paredes! Viernes 25 de diciembre desde las 9:00. Confirma aquí:',
+  shareText: '🎄 ¡Estás invitado a la Navidad en casa de la familia Paredes Torrez! Viernes 25 de diciembre desde las 9:00. Confirma aquí:',
   ideas: ['Galletas', 'Chocolates', 'Caramelos', 'Gomitas', 'Chicles', 'Paletas', 'Bombones', 'Turrones'],
 };
 
@@ -131,6 +131,9 @@ const Music = (() => {
     if (onNow) loop();
   }
   return {
+    // al salir de la app / cambiar de pestaña: se detiene y vuelve a empezar al regresar
+    halt() { clearTimeout(timer); if (el) { el.pause(); el.currentTime = 0; } if (ac && ac.state === 'running') ac.suspend().catch(() => {}); },
+    get on() { return on; },
     toggle(force) {
       on = force ?? !on;
       btn().classList.toggle('off', !on);
@@ -417,6 +420,11 @@ function init() {
   btn.addEventListener('click', () => { Music.toggle(true); runIntro(); });
   $('#skip').addEventListener('click', () => { state.skipped = true; $('#start').hidden = true; reveal(); });
   $('#music').addEventListener('click', () => Music.toggle());
+  let wasOn = false;
+  const away = () => { if (Music.on) wasOn = true; Music.halt(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) away(); else if (wasOn) { wasOn = false; Music.toggle(true); } });
+  addEventListener('pagehide', away);
+  addEventListener('pageshow', () => { if (wasOn) { wasOn = false; Music.toggle(true); } });
   $('#music').classList.add('off');
   $('#closeInv').addEventListener('click', closeInvite);
   $('#reopen').addEventListener('click', openInvite);

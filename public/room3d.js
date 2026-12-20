@@ -450,7 +450,7 @@ function makeCat(zMin, zMax) {
   const script = [['walk', 6, 9], ['sit', 3, 5], ['walk', 5, 8], ['lie', 4, 7]]; let idx = 0;
   root.rotation.y = 0;
   // aventura: baja del sillón → va al árbol → intenta trepar → regaño → susto → vuelve
-  let adv = null, clock = 0, nextAdv = 14, puff = 0;
+  let adv = null, clock = 0, nextAdv = 4, puff = 0;
   const bs = body.scale.clone();
   const FLOOR_X = 1.75;
   const startAdv = () => { adv = { ph: 'turn', t: 0, from: root.position.clone() }; };
@@ -460,21 +460,22 @@ function makeCat(zMin, zMax) {
     const walkTo = (tx, tz, sp) => { const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); if (d < 0.04) return true; root.rotation.y = lerpAngle(root.rotation.y, Math.atan2(dx, dz), dt * 8); const s = Math.min(d, sp * dt); p.x += dx / d * s; p.z += dz / d * s; return false; };
     S.walk += (1 - S.walk) * Math.min(1, dt * 6); S.sit *= 0.8; S.lie *= 0.8; gait = 8;
     if (a.ph === 'turn') { root.rotation.y = lerpAngle(root.rotation.y, Math.PI / 2, dt * 8); if (a.t > 0.5) { a.jz = p.z; goPh('down'); } }
-    else if (a.ph === 'down') { const s = Math.min(1, a.t / 0.55); p.x = a.from.x + (FLOOR_X - a.from.x) * s; p.y = 0.55 * (1 - s) + Math.sin(s * Math.PI) * 0.2; if (s >= 1) { p.y = 0; goPh('toTree'); } }
+    else if (a.ph === 'down') { const s = Math.min(1, a.t / 0.55); p.x = a.from.x + (FLOOR_X - a.from.x) * s; p.y = 0.55 * (1 - s) + Math.sin(s * Math.PI) * 0.2; if (s >= 1) { p.y = 0; a.roam = 1 + Math.floor(R() * 2); goPh('roam'); } }
+    else if (a.ph === 'roam') { gait = 9; if (!a.pt) a.pt = V(rr(2.0, 4.0), 0, rr(2.9, 4.6)); if (walkTo(a.pt.x, a.pt.z, 0.45)) { a.pt = null; if (--a.roam <= 0) goPh('toTree'); } }
     else if (a.ph === 'toTree') { gait = 9; if (walkTo(1.7, 2.62, 0.4)) goPh('climb'); }
     else if (a.ph === 'climb') { gait = 12; root.rotation.y = lerpAngle(root.rotation.y, Math.PI, dt * 8); const s = Math.min(1, a.t / 2.4); root.rotation.x = -1.15 * Math.min(1, a.t / 0.4); p.y = 0.78 * s; p.z = 2.62 - 0.55 * s; if (s >= 1) { goPh('hang'); } }
     else if (a.ph === 'hang') { gait = 3; if (a.t > 0.55 && !a.said) { a.said = true; catRef.emit && catRef.emit('scold', p.x, p.z); } if (a.t > 1.25) goPh('scare'); }
     else if (a.ph === 'scare') { const s = Math.min(1, a.t / 0.7); root.rotation.x = -1.15 * (1 - s); p.y = Math.max(0, a.from.y * (1 - s) + Math.sin(s * Math.PI) * 0.35); p.z = a.from.z + 0.9 * s; puff = 1; if (s >= 1) { p.y = 0; goPh('run'); } }
     else if (a.ph === 'run') { gait = 18; puff = Math.max(0, puff - dt * 0.5); if (walkTo(FLOOR_X, a.jz || 4, 1.25)) goPh('turnUp'); }
     else if (a.ph === 'turnUp') { root.rotation.y = lerpAngle(root.rotation.y, -Math.PI / 2, dt * 10); if (a.t > 0.3) goPh('up'); }
-    else if (a.ph === 'up') { const s = Math.min(1, a.t / 0.6); p.x = FLOOR_X + (0.95 - FLOOR_X) * s; p.y = 0.55 * s + Math.sin(s * Math.PI) * 0.22; if (s >= 1) { p.y = 0.55; p.x = 0.95; root.rotation.y = Math.PI; dir = -1; adv = null; nextAdv = clock + rr(22, 32); cur = 'sit'; timer = 3; puff = 0; } }
+    else if (a.ph === 'up') { const s = Math.min(1, a.t / 0.6); p.x = FLOOR_X + (0.95 - FLOOR_X) * s; p.y = 0.55 * s + Math.sin(s * Math.PI) * 0.22; if (s >= 1) { p.y = 0.55; p.x = 0.95; root.rotation.y = Math.PI; dir = -1; adv = null; nextAdv = clock + rr(5, 9); cur = 'sit'; timer = 3; puff = 0; } }
   };
   let gait = 8;
   const api = {
     root, startAdv,
     update(t, dt) {
       clock += dt; gait = 8;
-      if (!adv && clock > nextAdv) startAdv();
+      if (!adv && clock > nextAdv && mode === 'idle') startAdv();
       if (adv) { stepAdv(dt); } else timer -= dt;
       if (adv) { body.scale.copy(bs).multiplyScalar(1 + puff * 0.18); head.position.y = 0.22; head.rotation.x = 0; tail.rotation.z = Math.sin(t * 12) * 0.5; tail.scale.set(1 + puff * 0.6, 1, 1 + puff * 0.6); legs.forEach((g) => { g.rotation.x = Math.sin(t * gait + g.userData.ph) * 0.7; g.scale.y = 1; }); body.position.y = 0.15; body.rotation.x = 0; return; }
       body.scale.copy(bs); tail.scale.set(1, 1, 1);

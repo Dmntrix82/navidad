@@ -1,4 +1,4 @@
-# 🎄 Invitación de Navidad – Familia Paredes
+# 🎄 Invitación de Navidad – Familia Paredes Torrez
 
 ## Correr en tu PC
 ```
